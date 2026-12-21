@@ -3,14 +3,15 @@ import { Pause, Play } from 'lucide-react'
 import { useLocale } from '../i18n/useLocale'
 import { PLATE_KEYS, type PlateKey } from '../i18n/content'
 import SectionHead from './SectionHead'
+import { asset } from '../asset'
 
 // A still from the same window, shown until the clip has loaded. The character sheet has no screenshot on Steam.
 const posters: Partial<Record<PlateKey, string>> = {
-  creation: '/images/campus/creation-900.webp',
-  battle: '/images/campus/battle-900.webp',
-  daily: '/images/campus/daily-900.webp',
-  pets: '/images/campus/pets-900.webp',
-  guild: '/images/campus/guild-900.webp',
+  creation: asset('/images/campus/creation-900.webp'),
+  battle: asset('/images/campus/battle-900.webp'),
+  daily: asset('/images/campus/daily-900.webp'),
+  pets: asset('/images/campus/pets-900.webp'),
+  guild: asset('/images/campus/guild-900.webp'),
 }
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -54,8 +55,8 @@ function Clip({ name, label, pause, play }: { name: PlateKey; label: string; pau
         height={540}
         className="block aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
       >
-        <source src={`/clips/${name}.webm`} type="video/webm" />
-        <source src={`/clips/${name}.mp4`} type='video/mp4; codecs="hvc1"' />
+        <source src={asset(`/clips/${name}.webm`)} type="video/webm" />
+        <source src={asset(`/clips/${name}.mp4`)} type='video/mp4; codecs="hvc1"' />
       </video>
       <button
         type="button"

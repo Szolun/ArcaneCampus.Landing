@@ -1,12 +1,13 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { useLocale } from '../i18n/useLocale'
 import { CLASS_KEYS, type ClassKey, type Gender } from '../i18n/content'
+import { asset } from '../asset'
 
 const genders: Gender[] = ['f', 'm']
 
 const art = (key: ClassKey, gender: Gender) => ({
-  src: `/images/classes/${key}-${gender}-900.webp`,
-  srcSet: `/images/classes/${key}-${gender}-480.webp 480w, /images/classes/${key}-${gender}-900.webp 900w`,
+  src: asset(`/images/classes/${key}-${gender}-900.webp`),
+  srcSet: asset(`/images/classes/${key}-${gender}-480.webp 480w, /images/classes/${key}-${gender}-900.webp 900w`),
 })
 
 const ART_SIZES = '(min-width: 1024px) 480px, (min-width: 640px) 440px, 90vw'
@@ -55,8 +56,8 @@ export default function Classes() {
   return (
     <section id="classes" aria-labelledby="classes-title" className="relative isolate overflow-hidden bg-abyss text-cloud">
       <img
-        src="/images/scenes/courtyard-1600.webp"
-        srcSet="/images/scenes/courtyard-960.webp 960w, /images/scenes/courtyard-1600.webp 1600w"
+        src={asset('/images/scenes/courtyard-1600.webp')}
+        srcSet={asset('/images/scenes/courtyard-960.webp 960w, /images/scenes/courtyard-1600.webp 1600w')}
         sizes="100vw"
         alt=""
         width={1600}
@@ -108,7 +109,7 @@ export default function Classes() {
                   }`}
                 >
                   <img
-                    src={`/images/classes/${key}-${gender}-head.webp`}
+                    src={asset(`/images/classes/${key}-${gender}-head.webp`)}
                     alt=""
                     width={192}
                     height={192}
