@@ -1,4 +1,5 @@
 import { useLocale } from './i18n/useLocale'
+import { useReveal } from './hooks/useReveal'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Game from './components/Game'
@@ -12,6 +13,7 @@ import Footer from './components/Footer'
 
 export default function App() {
   const { t } = useLocale()
+  useReveal()
 
   return (
     <>

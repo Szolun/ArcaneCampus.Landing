@@ -10,15 +10,17 @@ export default function Systems() {
         <SectionHead id="systems-title" name={t.nav.systems} title={t.systems.title} lead={t.systems.lead} />
 
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {t.systems.items.map((item) => (
-            <li key={item.title} className="rounded-[4px] border border-cloud/10 bg-deep/60 p-5">
-              <h3 className="text-xl text-white">{item.title}</h3>
-              <p className="mt-1.5 text-haze">{item.body}</p>
+          {t.systems.items.map((item, i) => (
+            <li key={item.title} data-reveal style={{ ['--d' as string]: `${(i % 3) * 90}ms` }}>
+              <div className="lift h-full rounded-[4px] border border-cloud/10 bg-deep/60 p-5 hover:border-gilt/50 hover:bg-deep">
+                <h3 className="text-xl text-white">{item.title}</h3>
+                <p className="mt-1.5 text-haze">{item.body}</p>
+              </div>
             </li>
           ))}
         </ul>
 
-        <div className="mt-20 grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+        <div data-reveal className="mt-20 grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
           <div>
             <h3 className="text-3xl text-white">{t.calendar.title}</h3>
             <p className="mt-3 text-haze">{t.calendar.lead}</p>
