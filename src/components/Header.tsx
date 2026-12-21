@@ -50,7 +50,10 @@ export default function Header() {
         <ul className="hidden items-center gap-6 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="font-game text-[0.98rem] tracking-wide text-haze transition-colors hover:text-cloud">
+              <a
+                href={l.href}
+                className="relative font-game text-[0.98rem] tracking-wide text-haze transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-center after:scale-x-0 after:bg-gilt after:transition-transform after:duration-300 hover:text-cloud hover:after:scale-x-100"
+              >
                 {l.label}
               </a>
             </li>

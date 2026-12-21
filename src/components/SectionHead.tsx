@@ -15,7 +15,7 @@ export default function SectionHead({
   center?: boolean
 }) {
   return (
-    <header className={center ? 'text-center' : undefined}>
+    <header data-reveal className={center ? 'text-center' : undefined}>
       <p className="label">{name}</p>
       <h2 id={id} className="mt-3 text-4xl leading-tight text-white sm:text-5xl">
         {title}

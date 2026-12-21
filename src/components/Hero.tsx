@@ -18,7 +18,7 @@ export default function Hero() {
           width={1600}
           height={900}
           fetchPriority="high"
-          className="absolute inset-0 -z-20 size-full object-cover object-[60%_30%]"
+          className="absolute inset-0 -z-20 size-full animate-drift object-cover object-[60%_30%]"
         />
         {/* Darkens only the lower part of the scene, where the text sits. */}
         <div
@@ -27,15 +27,19 @@ export default function Hero() {
         />
 
         <div className="shell flex flex-col items-center pt-24 pb-14 text-center md:pb-16">
-          <GameLogo priority className="h-auto w-[min(400px,70vw)] drop-shadow-[0_6px_14px_rgb(8_17_43/0.45)]" />
+          <GameLogo priority className="h-auto w-[min(400px,70vw)] animate-crest drop-shadow-[0_6px_14px_rgb(8_17_43/0.45)]" />
           <h1
             id="hero-title"
-            className="mt-6 max-w-3xl font-game text-3xl leading-tight text-white [text-shadow:0_2px_10px_rgb(8_17_43/0.6)] sm:text-[2.6rem]"
+            style={{ ['--d' as string]: '250ms' }}
+            className="enter mt-6 max-w-3xl font-game text-3xl leading-tight text-white [text-shadow:0_2px_10px_rgb(8_17_43/0.6)] sm:text-[2.6rem]"
           >
             {t.hero.title}
           </h1>
-          <p className="mt-4 max-w-2xl font-body text-lg text-cloud/90">{t.hero.lead}</p>
-          <div className="mt-9 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">
+          <p className="enter mt-4 max-w-2xl font-body text-lg text-cloud/90" style={{ ['--d' as string]: '380ms' }}>{t.hero.lead}</p>
+          <div
+            className="enter mt-9 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row"
+            style={{ ['--d' as string]: '500ms' }}
+          >
             <a href={STEAM_URL} target="_blank" rel="noopener noreferrer" className="btn-game w-full sm:w-auto">
               {t.hero.primary}
             </a>

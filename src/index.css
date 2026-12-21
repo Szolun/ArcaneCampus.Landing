@@ -16,6 +16,43 @@
   --font-game: 'Marcellus', 'Iowan Old Style', Georgia, serif;
   --font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  --ease-game: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 700ms var(--ease-game) both;
+  --animate-crest: crest 900ms var(--ease-game) both;
+  --animate-drift: drift 18s var(--ease-game) both;
+  --animate-step-in: step-in 520ms var(--ease-game) both;
+  --animate-fade-in: fade-in 360ms ease-out both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  @keyframes crest {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.94);
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: scale(1.08);
+    }
+  }
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(22px) scale(0.98);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
 }
 
 @layer base {
@@ -40,6 +77,10 @@
 
   p {
     text-wrap: pretty;
+  }
+
+  :root {
+    interpolate-size: allow-keywords;
   }
 
   :focus-visible {
@@ -68,26 +109,53 @@
 
 /* The game's own primary button: the blue bar with gilt end caps, stretched in the middle. */
 @utility btn-game {
-  @apply inline-flex min-h-14 cursor-pointer items-center justify-center px-2 font-game text-lg tracking-wide text-white select-none;
+  @apply relative inline-flex min-h-14 cursor-pointer items-center justify-center overflow-hidden px-2 font-game text-lg tracking-wide text-white select-none;
   border-style: solid;
   border-width: 0 36px;
   border-image: url('/images/ui/button.png') 0 75 fill / 0 36px stretch;
   text-shadow: 0 1px 2px rgb(8 17 43 / 0.55);
-  transition: filter 150ms;
+  transition:
+    filter 180ms,
+    transform 180ms var(--ease-game);
+
+  /* A band of light that crosses the bar once on hover, like the game's own button shine. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 12% -40%;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.32) 50%, transparent 65%);
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
 
   &:hover {
     filter: brightness(1.08) saturate(1.05);
+    transform: translateY(-2px);
+  }
+  &:hover::after {
+    transition: transform 650ms var(--ease-game);
+    transform: translateX(100%);
   }
   &:active {
     filter: brightness(0.94);
+    transform: translateY(1px);
   }
 }
 
 @utility btn-ghost-game {
-  @apply inline-flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-[4px] border border-cloud/50 px-6 font-game text-lg tracking-wide text-cloud transition-colors select-none;
+  @apply inline-flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-[4px] border border-cloud/50 px-6 font-game text-lg tracking-wide text-cloud select-none;
+  transition:
+    border-color 180ms,
+    background-color 180ms,
+    color 180ms,
+    transform 180ms var(--ease-game);
 
   &:hover {
-    @apply border-cloud bg-cloud/10;
+    @apply border-gilt bg-cloud/10 text-white;
+    transform: translateY(-2px);
+  }
+  &:active {
+    transform: translateY(1px);
   }
 }
 
@@ -98,14 +166,75 @@
   border-image: url('/images/ui/frame.png') 80 / 22px stretch;
 }
 
+/* Cards that rise a little under the pointer. */
+@utility lift {
+  transition:
+    transform 220ms var(--ease-game),
+    border-color 220ms,
+    background-color 220ms;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Staggered entrance; --d sets the delay of each element. */
+@utility enter {
+  animation: var(--animate-rise);
+  animation-delay: var(--d, 0ms);
+}
+
+/* Scrolled into view: hidden until useReveal marks it, only once JavaScript is running. */
+@layer components {
+  .reveal-ready [data-reveal] {
+    transition:
+      opacity 700ms var(--ease-game),
+      transform 700ms var(--ease-game);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal-ready [data-reveal]:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  /* FAQ answers slide open where the browser can animate to auto height. */
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 320ms var(--ease-game),
+      content-visibility 320ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* With reduced motion, keep the fades and drop every movement. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal]:not([data-shown]) {
+    transform: none;
+  }
+  .enter,
+  .animate-crest,
+  .animate-step-in {
+    animation-name: fade-in;
+  }
+  .animate-drift {
+    animation: none;
+  }
+  .btn-game,
+  .btn-ghost-game,
+  .lift {
+    transform: none !important;
+  }
+  .btn-game::after {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
   }
 }

@@ -19,7 +19,7 @@ export default function Enroll() {
         className="absolute inset-0 -z-20 size-full object-cover"
       />
       <div className="absolute inset-0 -z-10 bg-abyss/60" aria-hidden="true" />
-      <div className="shell flex flex-col items-center py-24 text-center md:py-32">
+      <div data-reveal className="shell flex flex-col items-center py-24 text-center md:py-32">
         <h2 id="enroll-title" className="text-4xl text-white [text-shadow:0_2px_10px_rgb(8_17_43/0.6)] sm:text-6xl">
           {t.cta.title}
         </h2>

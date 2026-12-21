@@ -67,7 +67,7 @@ export default function Classes() {
       <div className="absolute inset-0 -z-10 bg-abyss/75" aria-hidden="true" />
 
       <div className="shell py-20 md:py-24">
-        <header className="text-center">
+        <header data-reveal className="text-center">
           <h2 id="classes-title" className="font-game text-4xl text-white sm:text-5xl">
             {t.classes.title}
           </h2>
@@ -78,6 +78,7 @@ export default function Classes() {
           role="tablist"
           aria-label={t.classes.listLabel}
           onKeyDown={onKeyDown}
+          data-reveal
           className="mx-auto mt-10 grid max-w-5xl grid-cols-5 gap-x-2 gap-y-4 sm:gap-x-3 md:grid-cols-10"
         >
           {CLASS_KEYS.map((key) => {
@@ -100,8 +101,10 @@ export default function Classes() {
                 className="group flex cursor-pointer flex-col items-center gap-1.5"
               >
                 <span
-                  className={`block aspect-square w-full overflow-hidden rounded-[4px] border-2 bg-panel transition-colors ${
-                    selected ? 'border-gilt' : 'border-cloud/15 group-hover:border-gilt/60'
+                  className={`block aspect-square w-full overflow-hidden rounded-[4px] border-2 bg-panel transition-[border-color,transform,box-shadow] duration-200 ${
+                    selected
+                      ? '-translate-y-1 border-gilt shadow-[0_6px_16px_rgb(8_17_43/0.6)]'
+                      : 'border-cloud/15 group-hover:-translate-y-1 group-hover:border-gilt/60'
                   }`}
                 >
                   <img
@@ -130,7 +133,7 @@ export default function Classes() {
           aria-labelledby={`class-tab-${active}`}
           className="mt-10 grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12"
         >
-          <div className="frame-game order-2 bg-abyss/85 p-5 sm:p-7 lg:order-1">
+          <div key={active} className="frame-game order-2 animate-fade-in bg-abyss/85 p-5 sm:p-7 lg:order-1">
             <p className="font-mono text-sm text-gilt">
               {number(index)} / {CLASS_KEYS.length}
             </p>
@@ -167,7 +170,7 @@ export default function Classes() {
               height={1200}
               loading="lazy"
               decoding="async"
-              className="aspect-[3/4] w-full object-contain drop-shadow-[0_18px_24px_rgb(8_17_43/0.55)]"
+              className="aspect-[3/4] w-full animate-step-in object-contain drop-shadow-[0_18px_24px_rgb(8_17_43/0.55)]"
             />
           </div>
         </div>

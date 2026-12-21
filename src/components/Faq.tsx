@@ -9,10 +9,10 @@ export default function Faq() {
     <section id="faq" aria-labelledby="faq-title" className="bg-abyss">
       <div className="section">
         <SectionHead id="faq-title" name={t.nav.faq} title={t.faq.title} />
-        <div className="mt-10 max-w-3xl border-t border-gilt/40">
+        <div data-reveal className="mt-10 max-w-3xl border-t border-gilt/40">
           {t.faq.items.map((item) => (
             <details key={item.q} className="group border-b border-cloud/10">
-              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 font-game text-xl text-white [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 font-game text-xl text-white transition-colors hover:text-gilt [&::-webkit-details-marker]:hidden">
                 <span>{item.q}</span>
                 <Plus
                   className="size-5 shrink-0 text-gilt transition-transform duration-200 group-open:rotate-45"

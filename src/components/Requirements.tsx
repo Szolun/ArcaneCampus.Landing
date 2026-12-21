@@ -24,7 +24,7 @@ export default function Requirements() {
       <div className="section">
         <SectionHead id="requirements-title" name={t.nav.requirements} title={r.title} lead={r.lead} />
 
-        <div className="mt-12 grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
+        <div data-reveal className="mt-12 grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
           <div>
             <div role="tablist" aria-label={r.tabsLabel} onKeyDown={onKeyDown} className="flex gap-6 border-b border-cloud/20">
               {platforms.map((p) => (

@@ -41,7 +41,7 @@ function Clip({ name, label, pause, play }: { name: PlateKey; label: string; pau
   }, [visible, paused])
 
   return (
-    <div className="group relative overflow-hidden rounded-[4px] border border-gilt/30 bg-panel">
+    <div className="group relative overflow-hidden rounded-[4px] border border-gilt/30 bg-panel transition-colors duration-300 hover:border-gilt">
       <video
         ref={ref}
         muted
@@ -52,7 +52,7 @@ function Clip({ name, label, pause, play }: { name: PlateKey; label: string; pau
         aria-label={label}
         width={960}
         height={540}
-        className="block aspect-video w-full object-cover"
+        className="block aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
       >
         <source src={`/clips/${name}.webm`} type="video/webm" />
         <source src={`/clips/${name}.mp4`} type='video/mp4; codecs="hvc1"' />
@@ -68,7 +68,7 @@ function Clip({ name, label, pause, play }: { name: PlateKey; label: string; pau
         }
       >
         {paused ? (
-          <span className="flex size-16 items-center justify-center rounded-full border-2 border-gilt bg-abyss/75 text-gilt">
+          <span className="flex size-16 items-center justify-center rounded-full border-2 border-gilt bg-abyss/75 text-gilt transition-transform duration-300 group-hover:scale-110">
             <Play className="ml-1 size-7 fill-current" aria-hidden="true" />
           </span>
         ) : (
@@ -88,10 +88,10 @@ export default function Campus() {
         <SectionHead id="campus-title" name={t.nav.campus} title={t.campus.title} lead={t.campus.lead} />
 
         <ol className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
-          {PLATE_KEYS.map((key) => {
+          {PLATE_KEYS.map((key, i) => {
             const plate = t.campus.plates[key]
             return (
-              <li key={key}>
+              <li key={key} data-reveal style={{ ['--d' as string]: `${(i % 2) * 120}ms` }}>
                 <figure>
                   <Clip name={key} label={plate.title} pause={t.campus.pause} play={t.campus.play} />
                   <figcaption className="mt-4">
