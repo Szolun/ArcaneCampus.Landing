@@ -20,13 +20,13 @@ export default function Requirements() {
   }
 
   return (
-    <section id="requirements" aria-labelledby="requirements-title" className="border-t border-rule bg-sheet">
+    <section id="requirements" aria-labelledby="requirements-title" className="border-t border-gilt/20 bg-deep">
       <div className="section">
-        <SectionHead id="requirements-title" number={5} name={t.nav.requirements} title={r.title} lead={r.lead} />
+        <SectionHead id="requirements-title" name={t.nav.requirements} title={r.title} lead={r.lead} />
 
-        <div className="mt-14 grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
+        <div className="mt-12 grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
           <div>
-            <div role="tablist" aria-label={r.tabsLabel} onKeyDown={onKeyDown} className="flex gap-6 border-b border-ink">
+            <div role="tablist" aria-label={r.tabsLabel} onKeyDown={onKeyDown} className="flex gap-6 border-b border-cloud/20">
               {platforms.map((p) => (
                 <button
                   key={p}
@@ -40,8 +40,8 @@ export default function Requirements() {
                   aria-controls="req-panel"
                   tabIndex={active === p ? 0 : -1}
                   onClick={() => setActive(p)}
-                  className={`-mb-px min-h-12 cursor-pointer border-b-2 font-serif text-xl transition-colors ${
-                    active === p ? 'border-teal text-ink' : 'border-transparent text-ink-soft hover:text-ink'
+                  className={`-mb-px min-h-12 cursor-pointer border-b-2 font-game text-xl transition-colors ${
+                    active === p ? 'border-gilt text-white' : 'border-transparent text-haze hover:text-cloud'
                   }`}
                 >
                   {r.tabs[p].name}
@@ -53,11 +53,11 @@ export default function Requirements() {
                 <caption className="pt-5 pb-2 text-left label">{r.minimum}</caption>
                 <tbody>
                   {r.tabs[active].reqs.map((req) => (
-                    <tr key={req.label} className="border-b border-rule">
-                      <th scope="row" className="w-2/5 py-3.5 pr-4 align-top font-normal text-ink-soft">
+                    <tr key={req.label} className="border-b border-cloud/10">
+                      <th scope="row" className="w-2/5 py-3.5 pr-4 align-top font-normal text-haze">
                         {req.label}
                       </th>
-                      <td className="py-3.5 font-medium">{req.value}</td>
+                      <td className="py-3.5 font-semibold text-cloud">{req.value}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -65,23 +65,23 @@ export default function Requirements() {
             </div>
           </div>
 
-          <div className="space-y-10">
-            <div className="border-t-2 border-ink pt-4">
-              <h3 className="label text-ink">{r.priceTitle}</h3>
-              <p className="mt-2 font-serif text-3xl font-medium">{r.price}</p>
-              <p className="mt-1 text-ink-soft">{r.priceNote}</p>
+          <div className="space-y-6">
+            <div className="frame-game bg-abyss/60 p-4">
+              <h3 className="label">{r.priceTitle}</h3>
+              <p className="mt-1 font-game text-3xl text-white">{r.price}</p>
+              <p className="mt-1 text-haze">{r.priceNote}</p>
             </div>
-            <div className="border-t-2 border-ink pt-4">
-              <h3 className="label text-ink">{r.langsTitle}</h3>
+            <div className="frame-game bg-abyss/60 p-4">
+              <h3 className="label">{r.langsTitle}</h3>
               <ul className="mt-3 space-y-1">
                 {r.langs.map((l) => (
                   <li key={l}>{l}</li>
                 ))}
               </ul>
             </div>
-            <div className="border-t-2 border-ink pt-4">
-              <h3 className="label text-ink">{r.steamTitle}</h3>
-              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-ink-soft">
+            <div className="frame-game bg-abyss/60 p-4">
+              <h3 className="label">{r.steamTitle}</h3>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-haze">
                 {r.steamFeatures.map((f) => (
                   <li key={f}>{f}</li>
                 ))}

@@ -21,8 +21,8 @@ export type ClassKey = (typeof CLASS_KEYS)[number]
 export type Gender = 'f' | 'm'
 export type PlatformKey = 'windows' | 'linux'
 
-// Real screenshots from the Steam page, in public/images/campus/<key>-{900,1600}.webp.
-export const PLATE_KEYS = ['guide', 'daily', 'battle', 'guild', 'pets', 'mount'] as const
+// Gameplay clips from the Steam page description, in public/clips/<key>.{webm,mp4}.
+export const PLATE_KEYS = ['creation', 'character', 'battle', 'daily', 'pets', 'guild'] as const
 export type PlateKey = (typeof PLATE_KEYS)[number]
 
 type Requirement = { label: string; value: string }
@@ -55,8 +55,6 @@ export type Content = {
     lead: string
     primary: string
     discord: string
-    plate: string
-    imageAlt: string
   }
   facts: { label: string; value: string }[]
   game: {
@@ -65,6 +63,9 @@ export type Content = {
     motto: string
     statusTitle: string
     status: string
+    trailersTitle: string
+    trailers: { name: string; image: string }[]
+    watch: string
   }
   classes: {
     title: string
@@ -79,8 +80,9 @@ export type Content = {
   campus: {
     title: string
     lead: string
-    open: string
-    plates: Record<PlateKey, { title: string; caption: string; alt: string }>
+    pause: string
+    play: string
+    plates: Record<PlateKey, { title: string; caption: string }>
   }
   systems: {
     title: string
@@ -177,8 +179,6 @@ export const content: Record<Locale, Content> = {
       lead: 'Escolha uma das dez classes, entre na academia dela e cresça entre batalhas, atividades e eventos, sozinho ou em grupos de até cinco. Aprenda com professores, guie alunos e encontre a sua guilda.',
       primary: 'Adicionar à lista de desejos',
       discord: 'Entrar no Discord',
-      plate: 'O campus no inverno, versão atual do jogo.',
-      imageAlt: 'Captura do jogo: o campus coberto de neve, com lagos, palmeiras e decoração de Natal',
     },
     facts: [
       { label: 'Gênero', value: 'MMORPG 2D' },
@@ -189,7 +189,7 @@ export const content: Record<Locale, Content> = {
       { label: 'Grupo', value: 'Até 5 jogadores' },
     ],
     game: {
-      title: 'Um MMORPG sobre aprender com os outros',
+      title: 'Seu caminho começa aqui',
       body: [
         'Em Arcane Campus, cada classe tem a sua academia. É lá que você aprende as habilidades, faz as missões de classe e encontra quem segue o mesmo caminho. A evolução é constante: sempre existe um próximo objetivo, seja um chefe, uma atividade do dia ou um evento da estação.',
         'O sistema de professores e alunos coloca jogadores experientes ao lado de quem está começando. Grupos de até cinco, guildas e um calendário de eventos fazem o resto: o campus é feito para ser jogado com outras pessoas.',
@@ -198,9 +198,15 @@ export const content: Record<Locale, Content> = {
       statusTitle: 'Estado atual',
       status:
         'Em desenvolvimento. Na versão atual você já pode explorar o mundo, lutar em grupo e se tornar professor ou aluno. O Campeonato por Equipes e as apostas estão desativados.',
+      trailersTitle: 'Trailers',
+      trailers: [
+        { name: 'From Izumo to the Sky Ruins', image: '/images/trailers/izumo.webp' },
+        { name: 'Beyond the Academy', image: '/images/trailers/academy.webp' },
+      ],
+      watch: 'Assistir na Steam',
     },
     classes: {
-      title: 'Catálogo de classes',
+      title: 'Escolha sua classe',
       lead: 'Dez classes, cada uma com a sua academia e o seu jeito de lutar. Todas podem ser jogadas com personagem feminino ou masculino.',
       listLabel: 'Classes',
       genderLabel: 'Personagem',
@@ -270,39 +276,16 @@ export const content: Record<Locale, Content> = {
     },
     campus: {
       title: 'Um dia no campus',
-      lead: 'Capturas da versão atual do jogo, do jeito que aparecem na sua tela.',
-      open: 'Abrir a imagem em tamanho maior',
+      lead: 'Trechos da versão atual do jogo, do jeito que aparecem na sua tela.',
+      pause: 'Pausar',
+      play: 'Reproduzir',
       plates: {
-        guide: {
-          title: 'O primeiro passo',
-          caption: 'O Guia de Iniciantes abre a jornada e aponta o próximo objetivo.',
-          alt: 'Captura do jogo: janela do Guia de Iniciantes ao lado de uma fonte no campus nevado',
-        },
-        daily: {
-          title: 'Atividades do dia',
-          caption: 'Cada atividade concluída soma pontos para os prêmios do dia.',
-          alt: 'Captura do jogo: painel de atividades diárias com a lista de tarefas e os prêmios por pontos',
-        },
-        battle: {
-          title: 'Batalha em grupo',
-          caption: 'Turnos táticos com até cinco jogadores contra os monstros do mapa.',
-          alt: 'Captura do jogo: grupo de personagens enfrentando uma fileira de monstros vermelhos',
-        },
-        guild: {
-          title: 'Guildas',
-          caption: 'Membros, cargos, pedidos de entrada e a vida da guilda num só lugar.',
-          alt: 'Captura do jogo: janela da guilda Eclipse com a lista de membros e cargos',
-        },
-        pets: {
-          title: 'Mascotes',
-          caption: 'Atributos, habilidades e equipamento de cada mascote.',
-          alt: 'Captura do jogo: janela de mascotes com o gráfico de atributos e as habilidades',
-        },
-        mount: {
-          title: 'Montarias',
-          caption: 'Atravesse o mapa montado, entre lanternas e neve.',
-          alt: 'Captura do jogo: personagem montado andando pelo campus à noite',
-        },
+        creation: { title: 'Crie seu personagem', caption: 'Escolha a classe, o visual e o nome antes de entrar no campus.' },
+        character: { title: 'Sua ficha', caption: 'Equipamento, títulos, carreira e atributos do personagem.' },
+        battle: { title: 'Batalha em grupo', caption: 'Turnos táticos com até cinco jogadores contra os monstros do mapa.' },
+        daily: { title: 'Atividades do dia', caption: 'Cada atividade concluída soma pontos para os prêmios do dia.' },
+        pets: { title: 'Mascotes', caption: 'Encontre mascotes pelo mapa e leve-os para lutar ao seu lado.' },
+        guild: { title: 'Guildas', caption: 'Membros, cargos, fundos e a vida da guilda num só lugar.' },
       },
     },
     systems: {
@@ -321,7 +304,7 @@ export const content: Record<Locale, Content> = {
       ],
     },
     calendar: {
-      title: 'Calendário',
+      title: 'Eventos durante todo o ano',
       lead: 'Sempre tem alguma coisa acontecendo no campus.',
       cadence: [
         { name: 'Diário', body: 'Atividades rápidas e prêmios por pontos.' },
@@ -391,13 +374,13 @@ export const content: Record<Locale, Content> = {
       ],
     },
     cta: {
-      title: 'As matrículas abrem no lançamento.',
+      title: 'Encontre sua turma.',
       lead: 'Adicione Arcane Campus à sua lista de desejos na Steam e entre no Discord para acompanhar o desenvolvimento.',
       primary: 'Adicionar à lista de desejos',
       discord: 'Entrar no Discord',
     },
     footer: {
-      tagline: 'Aprenda. Evolua. Compartilhe.',
+      tagline: 'Aprenda. Evolua. Encontre sua turma.',
       developer: 'Desenvolvido e publicado por Szolun',
       links: 'Links',
       store: 'Página na Steam',
@@ -438,8 +421,6 @@ export const content: Record<Locale, Content> = {
       lead: 'Pick one of ten classes, join its academy and grow through battles, activities and events, solo or in parties of up to five. Learn from teachers, guide students and find your guild.',
       primary: 'Add to wishlist',
       discord: 'Join the Discord',
-      plate: 'The campus in winter, current build of the game.',
-      imageAlt: 'Game screenshot: the campus covered in snow, with ponds, palm trees and Christmas decorations',
     },
     facts: [
       { label: 'Genre', value: '2D MMORPG' },
@@ -450,7 +431,7 @@ export const content: Record<Locale, Content> = {
       { label: 'Party', value: 'Up to 5 players' },
     ],
     game: {
-      title: 'An MMORPG about learning from each other',
+      title: 'Your journey starts here',
       body: [
         'In Arcane Campus every class has its own academy. That is where you learn your skills, take your class quests and meet the players who walk the same path. Progress never stops: there is always a next goal, whether a boss, a daily activity or a seasonal event.',
         'The teacher and student system puts experienced players next to the ones who are starting out. Parties of up to five, guilds and an events calendar do the rest: the campus is made to be played with other people.',
@@ -459,9 +440,15 @@ export const content: Record<Locale, Content> = {
       statusTitle: 'Current state',
       status:
         'In development. In the current build you can already explore the world, fight alongside your party and become a teacher or a student. The Team Championship and betting are disabled.',
+      trailersTitle: 'Trailers',
+      trailers: [
+        { name: 'From Izumo to the Sky Ruins', image: '/images/trailers/izumo.webp' },
+        { name: 'Beyond the Academy', image: '/images/trailers/academy.webp' },
+      ],
+      watch: 'Watch on Steam',
     },
     classes: {
-      title: 'Class catalog',
+      title: 'Choose your class',
       lead: 'Ten classes, each with its own academy and its own way to fight. All of them can be played as a female or male character.',
       listLabel: 'Classes',
       genderLabel: 'Character',
@@ -528,39 +515,16 @@ export const content: Record<Locale, Content> = {
     },
     campus: {
       title: 'A day on campus',
-      lead: 'Screenshots from the current build, the way they look on your screen.',
-      open: 'Open the image at a larger size',
+      lead: 'Clips from the current build, the way they look on your screen.',
+      pause: 'Pause',
+      play: 'Play',
       plates: {
-        guide: {
-          title: 'The first step',
-          caption: 'The Beginners’ Guide opens the journey and points to the next goal.',
-          alt: 'Game screenshot: the Beginners’ Guide window next to a fountain on the snowy campus',
-        },
-        daily: {
-          title: 'Daily activities',
-          caption: 'Every finished activity adds points toward the day’s rewards.',
-          alt: 'Game screenshot: the daily activities panel with the task list and the point rewards',
-        },
-        battle: {
-          title: 'Party battle',
-          caption: 'Tactical turns with up to five players against the monsters of the map.',
-          alt: 'Game screenshot: a party of characters facing a row of red monsters',
-        },
-        guild: {
-          title: 'Guilds',
-          caption: 'Members, ranks, applications and guild life in one place.',
-          alt: 'Game screenshot: the Eclipse guild window with its member list and ranks',
-        },
-        pets: {
-          title: 'Pets',
-          caption: 'Stats, skills and gear for every pet.',
-          alt: 'Game screenshot: the pets window with the stats chart and skills',
-        },
-        mount: {
-          title: 'Mounts',
-          caption: 'Cross the map on a mount, between lanterns and snow.',
-          alt: 'Game screenshot: a character riding a mount across the campus at night',
-        },
+        creation: { title: 'Create your character', caption: 'Pick your class, look and name before you step onto the campus.' },
+        character: { title: 'Your character sheet', caption: 'Gear, titles, career and stats in one window.' },
+        battle: { title: 'Party battle', caption: 'Tactical turns with up to five players against the monsters of the map.' },
+        daily: { title: 'Daily activities', caption: 'Every finished activity adds points toward the day’s rewards.' },
+        pets: { title: 'Pets', caption: 'Find pets around the map and take them into battle with you.' },
+        guild: { title: 'Guilds', caption: 'Members, ranks, funds and guild life in one place.' },
       },
     },
     systems: {
@@ -579,7 +543,7 @@ export const content: Record<Locale, Content> = {
       ],
     },
     calendar: {
-      title: 'Calendar',
+      title: 'Events throughout the year',
       lead: 'There is always something going on at the campus.',
       cadence: [
         { name: 'Daily', body: 'Quick activities and point rewards.' },
@@ -649,13 +613,13 @@ export const content: Record<Locale, Content> = {
       ],
     },
     cta: {
-      title: 'Enrollment opens at launch.',
+      title: 'Find your people.',
       lead: 'Add Arcane Campus to your Steam wishlist and join the Discord to follow the development.',
       primary: 'Add to wishlist',
       discord: 'Join the Discord',
     },
     footer: {
-      tagline: 'Learn. Grow. Share.',
+      tagline: 'Learn. Grow. Find your people.',
       developer: 'Developed and published by Szolun',
       links: 'Links',
       store: 'Steam store page',

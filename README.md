@@ -25,42 +25,45 @@ npm run dev
 
 ## Seções
 
-A página é desenhada como o prospecto impresso da academia: papel claro, tinta azul-escura e um único acento, o azul-petróleo dos painéis do jogo.
+A página tem a cara do jogo: o logo oficial, os cenários pintados, o botão azul e a moldura dourada da interface, sobre o azul-noite dos painéis.
 
-1. **Topo** — título, chamada da Steam e do Discord, captura real do campus (Fig. 1) e uma linha de dados rápidos (gênero, preço, lançamento, sistemas, idiomas, grupo)
-2. **O jogo** — o que é o campus, o lema e o estado atual do desenvolvimento (o mesmo aviso da página da Steam)
-3. **Classes** — catálogo das 10 classes em abas acessíveis (setas, Home/End), com foco, descrição e alternância feminino/masculino
-4. **No campus** — seis capturas reais da Steam numeradas (Fig. 2–7), cada uma abre em tamanho maior
-5. **Sistemas** — lista do que já existe no jogo e o calendário (diário → anual)
-6. **Requisitos** — requisitos mínimos em abas (Windows, Linux), preço, idiomas e recursos Steam
+1. **Topo** — a academia flutuante em tela cheia, o logo oficial, chamada da Steam e do Discord, e uma linha de dados rápidos
+2. **Seu caminho começa aqui** — o que é o jogo, o estado atual do desenvolvimento e as capas dos dois trailers (abrem a página da Steam)
+3. **Escolha sua classe** — como a seleção de personagem: o pátio de fundo, a fileira com o rosto das 10 classes (abas acessíveis), o retrato grande e o painel com foco, descrição e feminino/masculino
+4. **Um dia no campus** — os seis clipes da descrição da Steam, em loop, sem som, carregados só quando aparecem na tela; com "reduzir movimento" ligado, ficam parados com um botão de play
+5. **O que já existe no jogo** — os sistemas da versão atual e "Eventos durante todo o ano"
+6. **Requisitos** — Windows e Linux em abas, preço, idiomas e recursos Steam
 7. **Dúvidas** — acordeão nativo com `<details>`
-8. **Chamada final** (o único bloco escuro) e rodapé com Steam, Discord e a divulgação de IA da Steam
+8. **Encontre sua turma** — chamada final sobre a arte de fundo da página da Steam, e rodapé
 
-Imagens:
+Os títulos e o lema seguem os da página da Steam ("Seu caminho começa aqui", "Eventos durante todo o ano", "Encontre sua turma").
 
-- `public/images/classes/<classe>-<f|m>-{480,900}.webp` — retratos 3:4 das 10 classes, exportados de `Assets/Creation/Refined/Redesign/class-N-{f,m}.png` do cliente (N = id da classe, na ordem de `CLASS_KEYS`)
-- `public/images/campus/<nome>-{900,1600}.webp` — capturas da página da Steam
-- `public/images/og-image.jpg` — recorte 1200×630 da captura do campus no inverno
+Arquivos:
+
+- `public/images/ui/` — logo (`logo-{200,480,800}.webp`), botão (`button.png`) e moldura (`frame.png`) tirados de `Assets/Brand` e `Assets/Entry/Selection` do cliente
+- `public/images/scenes/` — `academy` (`Assets/Entry/arcane-campus-background.png`), `courtyard` (`Assets/Entry/Selection/courtyard.png`) e `dusk` (fundo da página da Steam)
+- `public/images/classes/<classe>-<f|m>-{480,900}.webp` e `<classe>-<f|m>-head.webp` — retratos e rostos das 10 classes, de `Assets/Creation/Refined/Redesign/class-N-{f,m}.png` (N = id da classe, na ordem de `CLASS_KEYS`)
+- `public/clips/<nome>.{webm,mp4}` — clipes da descrição da Steam (WebM VP9 para Chrome e Firefox, MP4 HEVC para Safari); `public/images/campus/` guarda as capturas usadas como imagem de espera
+- `public/images/trailers/` — capas dos trailers da Steam
 
 Os textos das classes vêm de `Content/i18n/*.json` do cliente (`class.N.*` e `creation.editor.class.N.description`); Animage e Gelidar, que ainda não têm essas chaves, usam a descrição do servidor (`ClassSkillBook`).
 
 ## Design
 
-| Token        | Valor     | Uso                                    |
-| ------------ | --------- | -------------------------------------- |
-| `paper`      | `#F4F0E7` | Fundo                                  |
-| `sheet`      | `#FBF9F4` | Seções alternadas, moldura das capturas |
-| `paper-deep` | `#EBE5D8` | Rodapé                                 |
-| `ink`        | `#17202C` | Texto principal                        |
-| `ink-soft`   | `#4E5663` | Texto secundário                       |
-| `rule`       | `#D6CDBB` | Linhas                                 |
-| `teal`       | `#1D5C63` | Único acento: botão principal e estados ativos |
-| `night`      | `#121A22` | Bloco da chamada final                 |
+| Token   | Valor     | Uso                                        |
+| ------- | --------- | ------------------------------------------ |
+| `abyss` | `#08112B` | Fundo                                      |
+| `deep`  | `#0F1F4A` | Seções alternadas                          |
+| `panel` | `#13285C` | Fundo das miniaturas e dos clipes          |
+| `cloud` | `#EAF3FF` | Texto principal                            |
+| `haze`  | `#A9BDE0` | Texto secundário                           |
+| `sky`   | `#6FD3FF` | Foco da classe, links, contorno de foco    |
+| `gilt`  | `#E9C574` | Rótulos, seleção e bordas (o ouro do logo) |
 
-- Tipografia: **Newsreader** (títulos), **IBM Plex Sans** (texto) e **IBM Plex Mono** (numeração e rótulos)
-- Sem degradês, brilhos, vidro ou partículas: as imagens do jogo são o que tem cor
+- Tipografia: **Marcellus** (títulos), **Nunito Sans** (texto) e **IBM Plex Mono** (rótulos)
+- `btn-game` e `frame-game` usam a arte do próprio jogo via `border-image`; nada de partículas, brilho neon, vidro ou texto em degradê
 - Breakpoints mobile-first: 375 / 640 / 768 / 1024 / 1440
-- Acessibilidade: skip link, foco visível, alvos de toque ≥ 44px, `aria-*` em menu, abas e idioma, contraste AA
+- Acessibilidade: skip link, foco visível, alvos de toque ≥ 44px, `aria-*` em menu, abas e idioma, contraste AA, clipes respeitam `prefers-reduced-motion`
 
 ## Internacionalização
 

@@ -15,7 +15,7 @@ export default function LanguageToggle() {
         const active = o.value === locale
         return (
           <span key={o.value} className="flex items-center">
-            {i > 0 && <span className="px-0.5 text-rule" aria-hidden="true">/</span>}
+            {i > 0 && <span className="px-0.5 text-current opacity-40" aria-hidden="true">/</span>}
             <button
               type="button"
               lang={o.value === 'pt' ? 'pt-BR' : 'en'}
@@ -23,7 +23,7 @@ export default function LanguageToggle() {
               aria-label={o.name}
               onClick={() => setLocale(o.value)}
               className={`min-h-11 min-w-9 cursor-pointer px-1.5 underline-offset-4 transition-colors ${
-                active ? 'text-ink underline decoration-teal decoration-2' : 'text-ink-soft hover:text-ink'
+                active ? 'underline decoration-2' : 'opacity-60 hover:opacity-100'
               }`}
             >
               {o.label}

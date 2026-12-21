@@ -1,23 +1,20 @@
 @import 'tailwindcss';
 
 /*
- * The site reads like the academy's printed prospectus: warm paper, blue-black ink and one accent,
- * the deep teal of the game's own window panels. No gradients, glows or glass.
+ * The site looks like the game: the night-blue of its window panels, the sky of the academy and the gold of
+ * the logo, with the game's own button and frame art. No particles, glows or glass: the game art carries it.
  */
 @theme {
-  --color-paper: #f4f0e7;
-  --color-paper-deep: #ebe5d8;
-  --color-sheet: #fbf9f4;
-  --color-ink: #17202c;
-  --color-ink-soft: #4e5663;
-  --color-rule: #d6cdbb;
-  --color-teal: #1d5c63;
-  --color-teal-deep: #154349;
-  --color-night: #121a22;
-  --color-night-soft: #9aa5b1;
+  --color-abyss: #08112b;
+  --color-deep: #0f1f4a;
+  --color-panel: #13285c;
+  --color-sky: #6fd3ff;
+  --color-cloud: #eaf3ff;
+  --color-haze: #a9bde0;
+  --color-gilt: #e9c574;
 
-  --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
-  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-game: 'Marcellus', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
 }
 
@@ -29,7 +26,7 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply bg-abyss font-body text-cloud antialiased;
     font-size: 1.0625rem;
     line-height: 1.65;
   }
@@ -37,7 +34,7 @@
   h1,
   h2,
   h3 {
-    @apply font-serif;
+    @apply font-game font-normal;
     text-wrap: balance;
   }
 
@@ -46,14 +43,14 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-teal);
+    outline: 2px solid var(--color-sky);
     outline-offset: 3px;
     border-radius: 2px;
   }
 
   ::selection {
-    background: var(--color-teal);
-    color: var(--color-paper);
+    background: var(--color-sky);
+    color: var(--color-abyss);
   }
 }
 
@@ -66,49 +63,39 @@
 }
 
 @utility label {
-  @apply font-mono text-[0.72rem] tracking-[0.14em] text-ink-soft uppercase;
+  @apply font-mono text-[0.72rem] tracking-[0.16em] text-gilt uppercase;
 }
 
-@layer components {
-  .btn {
-    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[3px] px-5 text-[0.95rem] font-medium transition-colors duration-150 select-none;
-    touch-action: manipulation;
-  }
+/* The game's own primary button: the blue bar with gilt end caps, stretched in the middle. */
+@utility btn-game {
+  @apply inline-flex min-h-14 cursor-pointer items-center justify-center px-2 font-game text-lg tracking-wide text-white select-none;
+  border-style: solid;
+  border-width: 0 36px;
+  border-image: url('/images/ui/button.png') 0 75 fill / 0 36px stretch;
+  text-shadow: 0 1px 2px rgb(8 17 43 / 0.55);
+  transition: filter 150ms;
 
-  .btn-primary {
-    @apply bg-teal text-paper hover:bg-teal-deep;
+  &:hover {
+    filter: brightness(1.08) saturate(1.05);
   }
+  &:active {
+    filter: brightness(0.94);
+  }
+}
 
-  .btn-line {
-    @apply border border-ink/70 text-ink hover:bg-ink hover:text-paper;
-  }
+@utility btn-ghost-game {
+  @apply inline-flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-[4px] border border-cloud/50 px-6 font-game text-lg tracking-wide text-cloud transition-colors select-none;
 
-  .btn-line-light {
-    @apply border border-paper/60 text-paper hover:bg-paper hover:text-night;
+  &:hover {
+    @apply border-cloud bg-cloud/10;
   }
+}
 
-  /* A section opens with its number and a rule, like a chapter of the prospectus. */
-  .section-number {
-    @apply flex items-center gap-4 font-mono text-xs tracking-[0.18em] text-ink-soft uppercase;
-  }
-
-  .section-number::after {
-    content: '';
-    @apply h-px flex-1 bg-rule;
-  }
-
-  .section-title {
-    @apply mt-6 max-w-3xl text-4xl leading-[1.08] font-medium tracking-[-0.01em] sm:text-5xl;
-  }
-
-  .lead {
-    @apply mt-5 max-w-2xl text-lg text-ink-soft;
-  }
-
-  /* A screenshot or illustration mounted on the page with a thin margin, like a plate in a book. */
-  .plate {
-    @apply border border-rule bg-sheet p-2;
-  }
+/* The thin gilt frame of the character selection screen. */
+@utility frame-game {
+  border-style: solid;
+  border-width: 22px;
+  border-image: url('/images/ui/frame.png') 80 / 22px stretch;
 }
 
 @media (prefers-reduced-motion: reduce) {

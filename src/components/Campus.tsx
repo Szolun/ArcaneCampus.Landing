@@ -1,53 +1,109 @@
+import { useEffect, useRef, useState } from 'react'
+import { Pause, Play } from 'lucide-react'
 import { useLocale } from '../i18n/useLocale'
-import { PLATE_KEYS } from '../i18n/content'
+import { PLATE_KEYS, type PlateKey } from '../i18n/content'
 import SectionHead from './SectionHead'
+
+// A still from the same window, shown until the clip has loaded. The character sheet has no screenshot on Steam.
+const posters: Partial<Record<PlateKey, string>> = {
+  creation: '/images/campus/creation-900.webp',
+  battle: '/images/campus/battle-900.webp',
+  daily: '/images/campus/daily-900.webp',
+  pets: '/images/campus/pets-900.webp',
+  guild: '/images/campus/guild-900.webp',
+}
+
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// A short looping clip that only loads and plays while it is on screen. Muted, so browsers allow autoplay.
+function Clip({ name, label, pause, play }: { name: PlateKey; label: string; pause: string; play: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [paused, setPaused] = useState(reducedMotion)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const video = ref.current
+    if (!video) return
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '200px' })
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const video = ref.current
+    if (!video) return
+    if (visible && !paused) {
+      if (video.preload !== 'auto') video.preload = 'auto'
+      video.play().catch(() => setPaused(true))
+    } else {
+      video.pause()
+    }
+  }, [visible, paused])
+
+  return (
+    <div className="group relative overflow-hidden rounded-[4px] border border-gilt/30 bg-panel">
+      <video
+        ref={ref}
+        muted
+        loop
+        playsInline
+        preload={posters[name] ? 'none' : 'metadata'}
+        poster={posters[name]}
+        aria-label={label}
+        width={960}
+        height={540}
+        className="block aspect-video w-full object-cover"
+      >
+        <source src={`/clips/${name}.webm`} type="video/webm" />
+        <source src={`/clips/${name}.mp4`} type='video/mp4; codecs="hvc1"' />
+      </video>
+      <button
+        type="button"
+        onClick={() => setPaused((p) => !p)}
+        aria-label={paused ? `${play}: ${label}` : `${pause}: ${label}`}
+        className={
+          paused
+            ? 'absolute inset-0 flex cursor-pointer items-center justify-center bg-abyss/20 transition-colors hover:bg-abyss/5'
+            : 'absolute right-2 bottom-2 flex size-11 cursor-pointer items-center justify-center rounded-full bg-abyss/70 text-cloud opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100'
+        }
+      >
+        {paused ? (
+          <span className="flex size-16 items-center justify-center rounded-full border-2 border-gilt bg-abyss/75 text-gilt">
+            <Play className="ml-1 size-7 fill-current" aria-hidden="true" />
+          </span>
+        ) : (
+          <Pause className="size-5 fill-current" aria-hidden="true" />
+        )}
+      </button>
+    </div>
+  )
+}
 
 export default function Campus() {
   const { t } = useLocale()
 
   return (
-    <section id="campus" aria-labelledby="campus-title" className="section">
-      <SectionHead id="campus-title" number={3} name={t.nav.campus} title={t.campus.title} lead={t.campus.lead} />
+    <section id="campus" aria-labelledby="campus-title" className="border-t border-gilt/20 bg-deep">
+      <div className="section">
+        <SectionHead id="campus-title" name={t.nav.campus} title={t.campus.title} lead={t.campus.lead} />
 
-      <ol className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2">
-        {PLATE_KEYS.map((key, i) => {
-          const plate = t.campus.plates[key]
-          return (
-            <li key={key}>
-              <figure>
-                <a
-                  href={`/images/campus/${key}-1600.webp`}
-                  target="_blank"
-                  rel="noopener"
-                  aria-label={`${plate.title}. ${t.campus.open}`}
-                  className="plate block transition-colors hover:border-ink-soft"
-                >
-                  <img
-                    src={`/images/campus/${key}-900.webp`}
-                    srcSet={`/images/campus/${key}-900.webp 900w, /images/campus/${key}-1600.webp 1600w`}
-                    sizes="(min-width: 768px) 560px, 100vw"
-                    alt={plate.alt}
-                    width={900}
-                    height={506}
-                    loading="lazy"
-                    decoding="async"
-                    className="block aspect-video w-full object-cover"
-                  />
-                </a>
-                <figcaption className="mt-4 grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-2">
-                  <span className="font-mono text-xs leading-7 tracking-[0.12em] text-ink-soft uppercase">
-                    Fig. {i + 2}
-                  </span>
-                  <span>
-                    <span className="font-serif text-xl font-medium">{plate.title}</span>
-                    <span className="mt-1 block text-ink-soft">{plate.caption}</span>
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
-          )
-        })}
-      </ol>
+        <ol className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
+          {PLATE_KEYS.map((key) => {
+            const plate = t.campus.plates[key]
+            return (
+              <li key={key}>
+                <figure>
+                  <Clip name={key} label={plate.title} pause={t.campus.pause} play={t.campus.play} />
+                  <figcaption className="mt-4">
+                    <span className="font-game text-xl text-white">{plate.title}</span>
+                    <span className="mt-1 block text-haze">{plate.caption}</span>
+                  </figcaption>
+                </figure>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
     </section>
   )
 }

@@ -1,30 +1,26 @@
 import type { ReactNode } from 'react'
 
-// "02 — Classes", a rule, then the title: every section of the page opens the same way.
+// Every section opens the same way: a small gilt label, the title in the game's display type and a short lead.
 export default function SectionHead({
-  number,
   name,
   title,
   lead,
   id,
+  center = false,
 }: {
-  number: number
   name: string
   title: string
   lead?: ReactNode
   id: string
+  center?: boolean
 }) {
   return (
-    <header>
-      <p className="section-number">
-        <span>
-          {String(number).padStart(2, '0')} — {name}
-        </span>
-      </p>
-      <h2 id={id} className="section-title">
+    <header className={center ? 'text-center' : undefined}>
+      <p className="label">{name}</p>
+      <h2 id={id} className="mt-3 text-4xl leading-tight text-white sm:text-5xl">
         {title}
       </h2>
-      {lead && <p className="lead">{lead}</p>}
+      {lead && <p className={`mt-4 max-w-2xl text-lg text-haze ${center ? 'mx-auto' : ''}`}>{lead}</p>}
     </header>
   )
 }
