@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { useLocale } from '../i18n/useLocale'
-import { STEAM_URL } from '../i18n/content'
+import { DISCORD_URL, STEAM_URL } from '../i18n/content'
 import LanguageToggle from './LanguageToggle'
-import Wordmark from './Wordmark'
+import DiscordIcon from './DiscordIcon'
 
 export default function Header() {
   const { t } = useLocale()
@@ -41,16 +41,16 @@ export default function Header() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-rule bg-paper">
+    <header className="sticky top-0 z-50 border-b border-gilt/25 bg-abyss text-cloud">
       <nav className="shell flex h-16 items-center justify-between gap-6">
-        <a href="#top" className="shrink-0" onClick={() => setOpen(false)}>
-          <Wordmark />
+        <a href="#top" className="shrink-0" aria-label="Arcane Campus" onClick={() => setOpen(false)}>
+          <img src="/images/ui/logo-200.webp" alt="Arcane Campus" width={200} height={143} className="h-12 w-auto" />
         </a>
 
         <ul className="hidden items-center gap-6 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="text-[0.92rem] text-ink-soft transition-colors hover:text-ink">
+              <a href={l.href} className="font-game text-[0.98rem] tracking-wide text-haze transition-colors hover:text-cloud">
                 {l.label}
               </a>
             </li>
@@ -62,17 +62,26 @@ export default function Header() {
             <LanguageToggle />
           </div>
           <a
+            href={DISCORD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t.nav.discord}
+            className="hidden size-11 items-center justify-center text-haze transition-colors hover:text-cloud sm:inline-flex"
+          >
+            <DiscordIcon className="size-6" />
+          </a>
+          <a
             href={STEAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary hidden min-h-10 px-4 text-sm sm:inline-flex"
+            className="btn-game hidden min-h-11 text-base sm:inline-flex"
           >
             {t.nav.wishlist}
           </a>
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex size-11 cursor-pointer items-center justify-center text-ink lg:hidden"
+            className="inline-flex size-11 cursor-pointer items-center justify-center text-cloud lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
@@ -86,17 +95,17 @@ export default function Header() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rule bg-paper lg:hidden"
+        className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gilt/25 bg-abyss lg:hidden"
       >
         <ol className="shell py-4">
           {links.map((l, i) => (
-            <li key={l.href} className="border-b border-rule">
+            <li key={l.href} className="border-b border-cloud/10">
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="flex min-h-16 items-baseline gap-4 font-serif text-2xl text-ink"
+                className="flex min-h-16 items-baseline gap-4 font-game text-2xl text-cloud"
               >
-                <span className="w-7 font-mono text-xs text-ink-soft">{String(i + 1).padStart(2, '0')}</span>
+                <span className="w-7 font-mono text-xs text-gilt">{String(i + 1).padStart(2, '0')}</span>
                 {l.label}
               </a>
             </li>
@@ -104,14 +113,14 @@ export default function Header() {
         </ol>
         <div className="shell flex flex-col gap-6 pb-10">
           <div className="flex items-center justify-between sm:hidden">
-            <span className="label">{t.nav.language}</span>
+            <span className="label text-haze">{t.nav.language}</span>
             <LanguageToggle />
           </div>
           <a
             href={STEAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary w-full"
+            className="btn-game w-full"
             onClick={() => setOpen(false)}
           >
             {t.hero.primary}

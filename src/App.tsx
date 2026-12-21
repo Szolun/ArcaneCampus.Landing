@@ -17,7 +17,7 @@ export default function App() {
     <>
       <a
         href="#main"
-        className="sr-only z-[100] bg-ink px-4 py-3 font-medium text-paper focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        className="sr-only z-[100] bg-cloud px-4 py-3 font-semibold text-abyss focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
       >
         {t.skip}
       </a>
