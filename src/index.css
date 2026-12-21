@@ -1,223 +1,119 @@
 @import 'tailwindcss';
 
+/*
+ * The site reads like the academy's printed prospectus: warm paper, blue-black ink and one accent,
+ * the deep teal of the game's own window panels. No gradients, glows or glass.
+ */
 @theme {
-  --color-night: #070a1c;
-  --color-abyss: #0d1230;
-  --color-surface: #131a3d;
-  --color-surface-2: #1a2250;
-  --color-line: rgb(139 123 255 / 0.2);
-  --color-ink: #eef0ff;
-  --color-mist: #aab1d8;
-  --color-arcane: #8b7bff;
-  --color-arcane-deep: #5b47e0;
-  --color-gold: #ecca80;
-  --color-gold-deep: #c9963f;
-  --color-on-gold: #1a1205;
-  --color-rune: #5ee6f0;
+  --color-paper: #f4f0e7;
+  --color-paper-deep: #ebe5d8;
+  --color-sheet: #fbf9f4;
+  --color-ink: #17202c;
+  --color-ink-soft: #4e5663;
+  --color-rule: #d6cdbb;
+  --color-teal: #1d5c63;
+  --color-teal-deep: #154349;
+  --color-night: #121a22;
+  --color-night-soft: #9aa5b1;
 
-  --font-display: 'Cinzel', 'Times New Roman', serif;
-  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-  --ease-arcane: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-night font-sans text-ink antialiased;
-    font-size: 1rem;
-    line-height: 1.6;
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
   }
 
   h1,
   h2,
   h3 {
+    @apply font-serif;
     text-wrap: balance;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-teal);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 2px;
   }
 
   ::selection {
-    background: var(--color-arcane);
-    color: var(--color-night);
+    background: var(--color-teal);
+    color: var(--color-paper);
   }
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility section {
+  @apply mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 md:py-28;
+}
+
+@utility label {
+  @apply font-mono text-[0.72rem] tracking-[0.14em] text-ink-soft uppercase;
 }
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-6 text-base font-semibold transition-[transform,background-color,box-shadow,color] duration-200 ease-(--ease-arcane) select-none;
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[3px] px-5 text-[0.95rem] font-medium transition-colors duration-150 select-none;
     touch-action: manipulation;
   }
 
-  .btn:active {
-    transform: scale(0.97);
+  .btn-primary {
+    @apply bg-teal text-paper hover:bg-teal-deep;
   }
 
-  .btn-gold {
-    @apply text-on-gold;
-    background: linear-gradient(180deg, #f6dfa4 0%, var(--color-gold) 45%, var(--color-gold-deep) 100%);
-    box-shadow:
-      0 0 0 1px rgb(255 236 190 / 0.4) inset,
-      0 10px 30px -10px rgb(236 202 128 / 0.6);
+  .btn-line {
+    @apply border border-ink/70 text-ink hover:bg-ink hover:text-paper;
   }
 
-  .btn-gold:hover {
-    box-shadow:
-      0 0 0 1px rgb(255 236 190 / 0.6) inset,
-      0 14px 40px -8px rgb(236 202 128 / 0.8);
+  .btn-line-light {
+    @apply border border-paper/60 text-paper hover:bg-paper hover:text-night;
   }
 
-  .btn-ghost {
-    @apply border border-white/20 bg-white/5 text-ink backdrop-blur-sm hover:border-arcane hover:bg-arcane/15;
+  /* A section opens with its number and a rule, like a chapter of the prospectus. */
+  .section-number {
+    @apply flex items-center gap-4 font-mono text-xs tracking-[0.18em] text-ink-soft uppercase;
   }
 
-  .eyebrow {
-    @apply font-display text-xs font-semibold tracking-[0.3em] text-gold uppercase;
-  }
-
-  .section {
-    @apply relative mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 md:py-28;
-  }
-
-  .card {
-    @apply rounded-2xl border border-line bg-surface/70 backdrop-blur-sm;
-  }
-
-  .gold-text {
-    background: linear-gradient(180deg, #fff3d1 0%, var(--color-gold) 55%, var(--color-gold-deep) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .rune-divider {
-    @apply mx-auto flex items-center gap-3 text-gold/70;
-  }
-
-  .rune-divider::before,
-  .rune-divider::after {
+  .section-number::after {
     content: '';
-    @apply h-px w-16 bg-linear-to-r from-transparent to-gold/60;
+    @apply h-px flex-1 bg-rule;
   }
 
-  .rune-divider::after {
-    @apply bg-linear-to-l;
+  .section-title {
+    @apply mt-6 max-w-3xl text-4xl leading-[1.08] font-medium tracking-[-0.01em] sm:text-5xl;
   }
-}
 
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.7s var(--ease-arcane) var(--delay, 0ms),
-    transform 0.7s var(--ease-arcane) var(--delay, 0ms),
-    translate 0.3s var(--ease-arcane),
-    border-color 0.3s ease;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-.sparkle {
-  position: absolute;
-  border-radius: 9999px;
-  background: radial-gradient(circle, #fff 0%, rgb(139 123 255 / 0.8) 40%, transparent 70%);
-  animation: float-up var(--dur, 12s) linear infinite;
-  animation-delay: var(--delay, 0s);
-  opacity: 0;
-  pointer-events: none;
-}
-
-@keyframes float-up {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.6);
-    opacity: 0;
+  .lead {
+    @apply mt-5 max-w-2xl text-lg text-ink-soft;
   }
-  15% {
-    opacity: 0.9;
-  }
-  85% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translate3d(var(--drift, 20px), -70vh, 0) scale(1);
-    opacity: 0;
-  }
-}
 
-.hero-zoom {
-  animation: slow-zoom 24s var(--ease-arcane) both;
-}
-
-@keyframes slow-zoom {
-  from {
-    transform: scale(1.12);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-.glow-pulse {
-  animation: glow-pulse 4s ease-in-out infinite;
-}
-
-.class-swap {
-  animation: class-swap 0.45s var(--ease-arcane) both;
-}
-
-@keyframes class-swap {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes glow-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
+  /* A screenshot or illustration mounted on the page with a thin margin, like a plate in a book. */
+  .plate {
+    @apply border border-rule bg-sheet p-2;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .sparkle,
-  .hero-zoom,
-  .glow-pulse,
-  .class-swap {
-    animation: none;
-  }
-
-  .sparkle {
-    display: none;
   }
 
   *,

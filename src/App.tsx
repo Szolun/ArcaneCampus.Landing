@@ -1,38 +1,36 @@
 import { useLocale } from './i18n/useLocale'
-import { useReveal } from './hooks/useReveal'
-import Navbar from './components/Navbar'
+import Header from './components/Header'
 import Hero from './components/Hero'
-import About from './components/About'
-import Features from './components/Features'
+import Game from './components/Game'
 import Classes from './components/Classes'
-import Events from './components/Events'
-import Platforms from './components/Platforms'
+import Campus from './components/Campus'
+import Systems from './components/Systems'
+import Requirements from './components/Requirements'
 import Faq from './components/Faq'
-import FinalCta from './components/FinalCta'
+import Enroll from './components/Enroll'
 import Footer from './components/Footer'
 
 export default function App() {
   const { t } = useLocale()
-  useReveal()
 
   return (
     <>
       <a
         href="#main"
-        className="sr-only z-[100] rounded-lg bg-gold px-4 py-3 font-semibold text-on-gold focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        className="sr-only z-[100] bg-ink px-4 py-3 font-medium text-paper focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
       >
         {t.skip}
       </a>
-      <Navbar />
+      <Header />
       <main id="main" tabIndex={-1} className="overflow-x-clip">
         <Hero />
-        <About />
-        <Features />
+        <Game />
         <Classes />
-        <Events />
-        <Platforms />
+        <Campus />
+        <Systems />
+        <Requirements />
         <Faq />
-        <FinalCta />
+        <Enroll />
       </main>
       <Footer />
     </>
