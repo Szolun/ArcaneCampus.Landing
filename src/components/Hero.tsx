@@ -2,6 +2,7 @@ import { useLocale } from '../i18n/useLocale'
 import { DISCORD_URL, STEAM_URL } from '../i18n/content'
 import DiscordIcon from './DiscordIcon'
 import GameLogo from './GameLogo'
+import { asset } from '../asset'
 
 // The title screen of the game: the floating academy behind the official logo.
 export default function Hero() {
@@ -11,8 +12,8 @@ export default function Hero() {
     <section id="top" aria-labelledby="hero-title" className="bg-abyss text-cloud">
       <div className="relative isolate flex min-h-[calc(100svh-4rem)] items-end overflow-hidden">
         <img
-          src="/images/scenes/academy-1600.webp"
-          srcSet="/images/scenes/academy-960.webp 960w, /images/scenes/academy-1600.webp 1600w"
+          src={asset('/images/scenes/academy-1600.webp')}
+          srcSet={asset('/images/scenes/academy-960.webp 960w, /images/scenes/academy-1600.webp 1600w')}
           sizes="100vw"
           alt=""
           width={1600}

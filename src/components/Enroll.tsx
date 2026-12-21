@@ -1,6 +1,7 @@
 import { useLocale } from '../i18n/useLocale'
 import { DISCORD_URL, STEAM_URL } from '../i18n/content'
 import DiscordIcon from './DiscordIcon'
+import { asset } from '../asset'
 
 // The closing call, over the academy at dusk from the Steam store page.
 export default function Enroll() {
@@ -9,8 +10,8 @@ export default function Enroll() {
   return (
     <section aria-labelledby="enroll-title" className="relative isolate overflow-hidden bg-abyss">
       <img
-        src="/images/scenes/dusk-1438.webp"
-        srcSet="/images/scenes/dusk-960.webp 960w, /images/scenes/dusk-1438.webp 1438w"
+        src={asset('/images/scenes/dusk-1438.webp')}
+        srcSet={asset('/images/scenes/dusk-960.webp 960w, /images/scenes/dusk-1438.webp 1438w')}
         sizes="100vw"
         alt=""
         width={1438}

@@ -4,6 +4,7 @@ import Footer from '../components/Footer'
 import LanguageToggle from '../components/LanguageToggle'
 
 import type { Block, LegalDocs } from './types'
+import { asset } from '../asset'
 
 // URLs written in the policy text become links.
 function linkify(text: string) {
@@ -55,7 +56,7 @@ export default function LegalPage({ docs }: { docs: LegalDocs }) {
       <header className="sticky top-0 z-50 border-b border-gilt/25 bg-abyss">
         <nav className="shell flex h-16 items-center justify-between gap-4">
           <a href="/" className="shrink-0" aria-label={p.home}>
-            <img src="/images/ui/logo-200.webp" alt="Arcane Campus" width={200} height={143} className="h-12 w-auto" />
+            <img src={asset('/images/ui/logo-200.webp')} alt="Arcane Campus" width={200} height={143} className="h-12 w-auto" />
           </a>
           <div className="flex items-center gap-2 sm:gap-3">
             <LanguageToggle />

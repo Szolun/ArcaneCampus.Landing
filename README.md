@@ -44,6 +44,7 @@ Arquivos:
 - `public/images/scenes/` — `academy` (`Assets/Entry/arcane-campus-background.png`), `courtyard` (`Assets/Entry/Selection/courtyard.png`) e `dusk` (fundo da página da Steam)
 - `public/images/classes/<classe>-<f|m>-{480,900}.webp` e `<classe>-<f|m>-head.webp` — retratos e rostos das 10 classes, de `Assets/Creation/Refined/Redesign/class-N-{f,m}.png` (N = id da classe, na ordem de `CLASS_KEYS`). As classes 2, 5, 6, 7 e 8 passam antes pela cor de cabelo que o jogo aplica na hora (`Scripts/UI/ClassHairPalette.cs`); exportar o PNG cru deixa o cabelo com a cor errada
 - `public/clips/<nome>.{webm,mp4}` — clipes da descrição da Steam (WebM VP9 para Chrome e Firefox, MP4 HEVC para Safari); `public/images/campus/` guarda as capturas usadas como imagem de espera
+- Endereços de `public/images` e `public/clips` passam por `asset()` (`src/asset.ts`), que acrescenta `?v=` com o hash do arquivo. No HTML e no CSS isso é feito no build (`vite.config.ts`). Assim uma arte trocada com o mesmo nome aparece na hora, sem esperar o cache do navegador
 - `public/images/trailers/` — capas dos trailers da Steam
 
 Os textos das classes vêm de `Content/i18n/*.json` do cliente (`class.N.*` e `creation.editor.class.N.description`); Animage e Gelidar, que ainda não têm essas chaves, usam a descrição do servidor (`ClassSkillBook`).

@@ -1,3 +1,4 @@
+import { asset } from '../asset'
 export type Locale = 'pt' | 'en'
 
 export const STEAM_URL = 'https://store.steampowered.com/app/5399860/Arcane_Campus/'
@@ -200,8 +201,8 @@ export const content: Record<Locale, Content> = {
         'Em desenvolvimento. Na versão atual você já pode explorar o mundo, lutar em grupo e se tornar professor ou aluno. O Campeonato por Equipes e as apostas estão desativados.',
       trailersTitle: 'Trailers',
       trailers: [
-        { name: 'From Izumo to the Sky Ruins', image: '/images/trailers/izumo.webp' },
-        { name: 'Beyond the Academy', image: '/images/trailers/academy.webp' },
+        { name: 'From Izumo to the Sky Ruins', image: asset('/images/trailers/izumo.webp') },
+        { name: 'Beyond the Academy', image: asset('/images/trailers/academy.webp') },
       ],
       watch: 'Assistir na Steam',
     },
@@ -442,8 +443,8 @@ export const content: Record<Locale, Content> = {
         'In development. In the current build you can already explore the world, fight alongside your party and become a teacher or a student. The Team Championship and betting are disabled.',
       trailersTitle: 'Trailers',
       trailers: [
-        { name: 'From Izumo to the Sky Ruins', image: '/images/trailers/izumo.webp' },
-        { name: 'Beyond the Academy', image: '/images/trailers/academy.webp' },
+        { name: 'From Izumo to the Sky Ruins', image: asset('/images/trailers/izumo.webp') },
+        { name: 'Beyond the Academy', image: asset('/images/trailers/academy.webp') },
       ],
       watch: 'Watch on Steam',
     },

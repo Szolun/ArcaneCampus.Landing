@@ -4,6 +4,7 @@ import { useLocale } from '../i18n/useLocale'
 import { DISCORD_URL, STEAM_URL } from '../i18n/content'
 import LanguageToggle from './LanguageToggle'
 import DiscordIcon from './DiscordIcon'
+import { asset } from '../asset'
 
 export default function Header() {
   const { t } = useLocale()
@@ -44,7 +45,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-gilt/25 bg-abyss text-cloud">
       <nav className="shell flex h-16 items-center justify-between gap-6">
         <a href="#top" className="shrink-0" aria-label="Arcane Campus" onClick={() => setOpen(false)}>
-          <img src="/images/ui/logo-200.webp" alt="Arcane Campus" width={200} height={143} className="h-12 w-auto" />
+          <img src={asset('/images/ui/logo-200.webp')} alt="Arcane Campus" width={200} height={143} className="h-12 w-auto" />
         </a>
 
         <ul className="hidden items-center gap-6 lg:flex">
